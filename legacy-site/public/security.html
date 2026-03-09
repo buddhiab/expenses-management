@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>SpendWise Security &amp; Privacy Settings</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#10b77f",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#112119",
+                        "midnight-charcoal": "#0a1410",
+                        "layered-slate": "#1c2e26",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .active-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-white antialiased">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar Navigation -->
+        <aside
+            class="w-64 flex-shrink-0 border-r border-white/10 bg-midnight-charcoal flex flex-col justify-between p-4">
+            <div class="flex flex-col gap-8">
+                <a href="index.html" class="flex gap-3 items-center px-2">
+                    <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+                        data-alt="Corporate logo of SpendWise app"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCPcI1i40n5xPvTXuY3BY8neJ7ZzzM2kZybOdMmOXqT8LGzWLYpG9-Wr_9DlwfBiGjJcA6NVd82CjPe-1A3_5BCOZILaF9dMdj11YzQ5ahUpWPEHIDPd284Y7wZbFhLPDld5iyiXP3K5_HLIZSO5STicgTXYwI3LXGsGdnhzAHTAxnoYHUqom8tPXmv4ixztYWEwdb5TPk70xnzsjdKJfuMb8SHlV28sSzIM3M8sxtqBH-JTY5GLSpmXHrfqVZhajazUpl3s9-ccEKq");'>
+                    </div>
+                    <div class="flex flex-col">
+                        <h1 class="text-white text-base font-bold leading-normal">SpendWise</h1>
+                        <p class="text-primary text-xs font-medium leading-normal">Premium Account</p>
+                    </div>
+                </a>
+                <nav class="flex flex-col gap-2">
+                    <a class="flex items-center gap-3 px-3 py-2 text-white/60 hover:text-white transition-colors"
+                        href="dashboard.html">
+                        <span class="material-symbols-outlined">dashboard</span>
+                        <p class="text-sm font-medium">Dashboard</p>
+                    </a>
+                    <a class="flex items-center gap-3 px-3 py-2 text-white/60 hover:text-white transition-colors"
+                        href="budgets.html">
+                        <span class="material-symbols-outlined">account_balance_wallet</span>
+                        <p class="text-sm font-medium">Budgets</p>
+                    </a>
+                    <a class="flex items-center gap-3 px-3 py-2 text-white/60 hover:text-white transition-colors"
+                        href="transactions.html">
+                        <span class="material-symbols-outlined">history</span>
+                        <p class="text-sm font-medium">Transactions</p>
+                    </a>
+                    <a class="flex items-center gap-3 px-3 py-2 rounded-xl bg-primary text-white" href="#">
+                        <span class="material-symbols-outlined active-icon">shield_with_heart</span>
+                        <p class="text-sm font-semibold">Security &amp; Privacy</p>
+                    </a>
+                    <a class="flex items-center gap-3 px-3 py-2 text-white/60 hover:text-white transition-colors"
+                        href="analytics.html">
+                        <span class="material-symbols-outlined">analytics</span>
+                        <p class="text-sm font-medium">Insights</p>
+                    </a>
+                </nav>
+            </div>
+            <div class="mt-auto px-2 pb-4">
+                <div class="flex items-center gap-3 p-3 rounded-lg bg-white/5">
+                    <div class="size-8 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+                        <span class="material-symbols-outlined text-sm">support_agent</span>
+                    </div>
+                    <p class="text-xs font-medium">Help &amp; Support</p>
+                </div>
+            </div>
+        </aside>
+        <!-- Main Content Area -->
+        <main class="flex-1 overflow-y-auto bg-background-dark">
+            <div class="max-w-[1000px] mx-auto px-8 py-10">
+                <!-- Page Heading -->
+                <header class="flex flex-wrap justify-between gap-3 mb-10">
+                    <div class="flex min-w-72 flex-col gap-2">
+                        <h1 class="text-white text-4xl font-black leading-tight tracking-[-0.033em]">Security &amp;
+                            Privacy</h1>
+                        <p class="text-primary/70 text-base font-normal leading-normal">Manage your identity protection
+                            and data permissions.</p>
+                    </div>
+                </header>
+                <!-- Privacy Mode Section -->
+                <section class="mb-10">
+                    <div
+                        class="p-6 rounded-xl bg-layered-slate border border-white/5 flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <div class="size-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined text-3xl">visibility_off</span>
+                            </div>
+                            <div>
+                                <h3 class="text-white text-lg font-bold">Privacy Mode</h3>
+                                <p class="text-white/60 text-sm">Instantly blur your account balances when in public.
+                                </p>
+                            </div>
+                        </div>
+                        <label
+                            class="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full border-none bg-white/10 p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary transition-all">
+                            <div class="h-full w-[27px] rounded-full bg-white shadow-lg"></div>
+                            <input checked="" class="invisible absolute" type="checkbox" />
+                        </label>
+                    </div>
+                </section>
+                <!-- Identity Protection Section -->
+                <section class="mb-10">
+                    <h2 class="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] mb-4">Identity
+                        Protection</h2>
+                    <div class="grid gap-4">
+                        <!-- Action Panel 1 -->
+                        <div
+                            class="flex flex-1 flex-col items-start justify-between gap-4 rounded-xl border border-white/10 bg-layered-slate p-6 sm:flex-row sm:items-center">
+                            <div class="flex flex-col gap-1">
+                                <p class="text-white text-base font-bold leading-tight">Two-Factor Authentication (2FA)
+                                </p>
+                                <p class="text-white/60 text-sm font-normal leading-normal">Secure your account with an
+                                    additional verification layer.</p>
+                            </div>
+                            <label
+                                class="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full border-none bg-white/10 p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary transition-all">
+                                <div class="h-full w-[27px] rounded-full bg-white shadow-lg"></div>
+                                <input checked="" class="invisible absolute" type="checkbox" />
+                            </label>
+                        </div>
+                        <!-- Action Panel 2 -->
+                        <div
+                            class="flex flex-1 flex-col items-start justify-between gap-4 rounded-xl border border-white/10 bg-layered-slate p-6 sm:flex-row sm:items-center">
+                            <div class="flex flex-col gap-1">
+                                <p class="text-white text-base font-bold leading-tight">Biometric Login</p>
+                                <p class="text-white/60 text-sm font-normal leading-normal">Use fingerprint or face
+                                    recognition to access SpendWise.</p>
+                            </div>
+                            <label
+                                class="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full border-none bg-white/10 p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary transition-all">
+                                <div class="h-full w-[27px] rounded-full bg-white shadow-lg"></div>
+                                <input checked="" class="invisible absolute" type="checkbox" />
+                            </label>
+                        </div>
+                    </div>
+                </section>
+                <!-- Data Permissions Section -->
+                <section class="mb-10">
+                    <h2 class="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] mb-4">Data Permissions
+                    </h2>
+                    <div class="bg-layered-slate rounded-xl border border-white/10 overflow-hidden">
+                        <div class="p-6 border-b border-white/5 flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="size-10 rounded bg-white p-1 flex items-center justify-center">
+                                    <img alt="Chase logo" class="w-full" data-alt="JPMorgan Chase Bank logo"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4LgOghfRDxZNc9YoxLcmdWOqyb192n-zvMmH8k1Q43m6odiBqol9S06TCZpy6tv9u_dPV7-J4KRFnLh2JofA1eWLEzv7vNcaexxTdYOoGb_aVXufs4jlClwWm-BU3h9yKCcBwevMBSRnTZcfLcB9DlIvs5h8rNbuxU9fdeoPsCztGWsZo5quWBOIgH_fHIA5REMp7dni1HZJMX7s0wiW0yBDCHtwOky1WKxl3a89AqHUy2DTRGh2fgx0R4xy3dKVcz9KJ8KhM3OgO" />
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white">Chase Bank</p>
+                                    <p class="text-xs text-white/50">Last synced 2 hours ago</p>
+                                </div>
+                            </div>
+                            <button
+                                class="px-4 py-2 rounded-lg bg-white/5 hover:bg-red-500/10 text-red-400 text-sm font-semibold transition-colors">Revoke
+                                Access</button>
+                        </div>
+                        <div class="p-6 flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="size-10 rounded bg-white p-1 flex items-center justify-center">
+                                    <img alt="BOA logo" class="w-full" data-alt="Bank of America logo"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuA54TT6KUhUf3SdRpXTBQ669QQDGrvAS774N87cCdbLAKZPsEgEU4GBipRq3eJGfsgoOy4PtPiSnIIRD5AXknJrJyL0x6VNoeu8O3xNxuOgD9p-z9dZ_uoiZBsHlEYtxcRsLqsJB-9dr7Uzz-Gl5Iblr1NMsyB4iJclVgUdOxxl2jqZLC7IO1zcdGq70vLh1A52RoNp7My3txZo2JgS3Y8NQerhxC4l6Heo8QtS-OjPZXiy9z4lep78TaVn68NEVx1GsiXulQnGDAzp" />
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white">Bank of America</p>
+                                    <p class="text-xs text-white/50">Last synced 1 day ago</p>
+                                </div>
+                            </div>
+                            <button
+                                class="px-4 py-2 rounded-lg bg-white/5 hover:bg-red-500/10 text-red-400 text-sm font-semibold transition-colors">Revoke
+                                Access</button>
+                        </div>
+                    </div>
+                </section>
+                <!-- Encryption Details Section -->
+                <section class="mb-10">
+                    <h2 class="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] mb-4">Encryption
+                        Details</h2>
+                    <div
+                        class="p-8 rounded-xl bg-layered-slate border border-white/10 flex flex-col items-center text-center gap-6">
+                        <div class="relative size-32 flex items-center justify-center">
+                            <div class="absolute inset-0 rounded-full border-4 border-primary/20 animate-pulse"></div>
+                            <div class="absolute inset-2 rounded-full border-2 border-dashed border-primary/40"></div>
+                            <span class="material-symbols-outlined text-5xl text-primary">verified_user</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-black text-white uppercase tracking-wider">AES-256 Protection</h3>
+                            <p class="text-white/60 max-w-md mt-2">All your financial records and personal identity
+                                details are encrypted with military-grade 256-bit AES protocols before being stored.</p>
+                        </div>
+                    </div>
+                </section>
+                <!-- Danger Zone -->
+                <section class="mt-16 p-8 rounded-xl border border-red-900/30 bg-midnight-charcoal">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div class="flex flex-col gap-1">
+                            <h2 class="text-red-500 text-xl font-bold flex items-center gap-2">
+                                <span class="material-symbols-outlined">warning</span>
+                                Danger Zone
+                            </h2>
+                            <p class="text-white/40 text-sm">Irreversibly remove all your financial history and personal
+                                data from our servers.</p>
+                        </div>
+                        <button
+                            class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-bold transition-colors shadow-lg shadow-red-900/20">
+                            Delete All Data
+                        </button>
+                    </div>
+                </section>
+                <footer class="mt-20 pb-10 text-center">
+                    <p class="text-white/20 text-xs font-medium tracking-widest uppercase">SpendWise Secure
+                        Infrastructure • v2.4.0</p>
+                </footer>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

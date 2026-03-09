@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>SpendWise Budget Management</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#10b77f",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#10221c",
+                        "slate-layered": "#19332b",
+                        "card-bg": "#142a23",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-white">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar Navigation -->
+        <aside class="w-64 flex-shrink-0 bg-background-dark border-r border-[#23483c] flex flex-col">
+            <div class="p-6">
+                <a href="index.html" class="flex items-center gap-3 mb-10">
+                    <div class="size-10 rounded-full bg-primary flex items-center justify-center text-background-dark">
+                        <span class="material-symbols-outlined font-bold">account_balance_wallet</span>
+                    </div>
+                    <div>
+                        <h1 class="text-white text-lg font-bold leading-none tracking-tight">SpendWise</h1>
+                        <p class="text-primary text-xs font-medium">Premium Account</p>
+                    </div>
+                </a>
+                <nav class="space-y-2">
+                    <a class="flex items-center gap-3 px-3 py-2 text-[#92c9b7] hover:bg-[#23483c] hover:text-white rounded-xl transition-colors"
+                        href="dashboard.html">
+                        <span class="material-symbols-outlined">dashboard</span>
+                        <span class="text-sm font-medium">Dashboard</span>
+                    </a>
+                    <a class="flex items-center gap-3 px-3 py-2 bg-[#23483c] text-white rounded-xl transition-colors"
+                        href="budgets.html">
+                        <span class="material-symbols-outlined"
+                            style="font-variation-settings: 'FILL' 1">account_balance_wallet</span>
+                        <span class="text-sm font-medium">Budgets</span>
+                    </a>
+                    <a class="flex items-center gap-3 px-3 py-2 text-[#92c9b7] hover:bg-[#23483c] hover:text-white rounded-xl transition-colors"
+                        href="transactions.html">
+                        <span class="material-symbols-outlined">receipt_long</span>
+                        <span class="text-sm font-medium">Transactions</span>
+                    </a>
+                    <a class="flex items-center gap-3 px-3 py-2 text-[#92c9b7] hover:bg-[#23483c] hover:text-white rounded-xl transition-colors"
+                        href="analytics.html">
+                        <span class="material-symbols-outlined">analytics</span>
+                        <span class="text-sm font-medium">Analytics</span>
+                    </a>
+                    <a class="flex items-center gap-3 px-3 py-2 text-[#92c9b7] hover:bg-[#23483c] hover:text-white rounded-xl transition-colors"
+                        href="security.html">
+                        <span class="material-symbols-outlined">settings</span>
+                        <span class="text-sm font-medium">Settings</span>
+                    </a>
+                </nav>
+            </div>
+            <a href="onboarding.html"
+                class="flex items-center gap-3 px-3 py-2 text-[#92c9b7] hover:bg-[#23483c] hover:text-white rounded-xl transition-colors mb-4">
+                <span class="material-symbols-outlined">add_link</span>
+                <span class="text-sm font-medium">Connect Bank</span>
+            </a>
+            <div class="bg-primary/10 rounded-xl p-4 border border-primary/20">
+                <p class="text-primary text-xs font-bold uppercase tracking-wider mb-2">Upgrade to Gold</p>
+                <p class="text-[#92c9b7] text-xs mb-3">Unlock advanced analytics and multi-currency support.</p>
+                <button class="w-full bg-primary text-background-dark text-xs font-bold py-2 rounded-lg">Upgrade
+                    Now</button>
+            </div>
+        </aside>
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="h-16 flex items-center justify-between px-8 bg-background-dark border-b border-[#23483c]">
+                <div class="flex items-center gap-6">
+                    <h2 class="text-xl font-bold">Budget Management</h2>
+                    <div class="relative">
+                        <span
+                            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#92c9b7] text-xl">search</span>
+                        <input
+                            class="bg-[#23483c] border-none rounded-xl pl-10 pr-4 py-2 text-sm w-64 focus:ring-1 focus:ring-primary placeholder:text-[#92c9b7]"
+                            placeholder="Search budgets..." type="text" />
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button
+                        class="flex items-center gap-2 bg-primary text-background-dark px-4 py-2 rounded-xl font-bold text-sm hover:opacity-90 transition-opacity">
+                        <span class="material-symbols-outlined text-xl">add</span>
+                        Add Budget
+                    </button>
+                    <button class="w-10 h-10 flex items-center justify-center bg-[#23483c] rounded-xl text-white">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <div class="w-10 h-10 rounded-full bg-cover bg-center border-2 border-primary"
+                        data-alt="User profile avatar image"
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA-NpVZ4-qTm0HBWlT8gC6kWIrMLjho_AVYg-glBvHXjShf6HJtIxy9HWftG-c_20UJQk2qrRGtXsz2XrwkWz6XgXamc7ieCXXIrOfHfcvirCHe8BNJrxfu2WhEYtEG5WIMIdsNQEZZHW281envGakQnpBQX8unPJpuqayzsmRQwGYFJngpzf7mgsHZdP8Cwn-gjFvLACYB6_OupoqrTQ8WPPXh4bn5sG3nNKhIkExbgzj3cOzISsbyT4OUb9ngLSlm81Az8_LsiCiX')">
+                    </div>
+                </div>
+            </header>
+            <!-- Scrollable Body -->
+            <div class="flex-1 overflow-y-auto p-8 space-y-8">
+                <!-- Total Budget Status Summary Card -->
+                <section>
+                    <div
+                        class="bg-slate-layered rounded-xl p-8 flex flex-col md:flex-row items-center justify-between border border-[#23483c] shadow-2xl">
+                        <div class="space-y-4">
+                            <h3 class="text-2xl font-black tracking-tight">Total Budget Status</h3>
+                            <div class="space-y-1">
+                                <p class="text-[#92c9b7] text-lg font-medium">Total Monthly Spending</p>
+                                <p class="text-4xl font-black text-white">$4,850.00 <span
+                                        class="text-lg font-normal text-[#92c9b7]">/ $7,500.00</span></p>
+                            </div>
+                            <div class="flex gap-4 pt-2">
+                                <div class="flex items-center gap-2 px-3 py-1 bg-primary/20 rounded-full">
+                                    <div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+                                    <span class="text-xs font-bold text-primary">65% UTILIZED</span>
+                                </div>
+                                <div class="flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full">
+                                    <span class="text-xs font-bold text-[#92c9b7]">$2,650 REMAINING</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Circular Progress Indicator -->
+                        <div class="relative w-40 h-40 mt-6 md:mt-0">
+                            <svg class="w-full h-full" viewbox="0 0 100 100">
+                                <circle class="text-[#23483c]" cx="50" cy="50" fill="transparent" r="40"
+                                    stroke="currentColor" stroke-width="8"></circle>
+                                <circle class="text-primary drop-shadow-[0_0_8px_rgba(16,183,127,0.8)]" cx="50" cy="50"
+                                    fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2"
+                                    stroke-dashoffset="87.9" stroke-linecap="round" stroke-width="8"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span class="text-3xl font-black">65%</span>
+                                <span
+                                    class="text-[10px] font-bold text-[#92c9b7] uppercase tracking-widest">Spent</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <!-- Categories Grid -->
+                    <div class="flex-1 space-y-6">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-xl font-bold">Budget Categories</h2>
+                            <button class="text-primary text-sm font-bold flex items-center gap-1">
+                                View All <span class="material-symbols-outlined text-sm">chevron_right</span>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 gap-6">
+                            <!-- Category Card: Dining -->
+                            <div
+                                class="bg-card-bg p-5 rounded-xl border border-[#23483c] hover:border-primary/50 transition-all cursor-pointer group">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div
+                                        class="p-3 bg-[#23483c] rounded-xl text-primary group-hover:bg-primary group-hover:text-background-dark transition-colors">
+                                        <span class="material-symbols-outlined">restaurant</span>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-[#92c9b7] text-xs font-medium uppercase tracking-wider">Remaining
+                                        </p>
+                                        <p class="text-xl font-bold text-white">$240.00</p>
+                                    </div>
+                                </div>
+                                <h4 class="text-lg font-bold mb-1">Dining &amp; Drinks</h4>
+                                <p class="text-[#92c9b7] text-sm mb-4">$560.00 of $800.00 spent</p>
+                                <div class="w-full h-2.5 bg-[#23483c] rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary rounded-full" style="width: 70%"></div>
+                                </div>
+                            </div>
+                            <!-- Category Card: Travel -->
+                            <div
+                                class="bg-card-bg p-5 rounded-xl border border-[#23483c] hover:border-primary/50 transition-all cursor-pointer group">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div
+                                        class="p-3 bg-[#23483c] rounded-xl text-primary group-hover:bg-primary group-hover:text-background-dark transition-colors">
+                                        <span class="material-symbols-outlined">flight_takeoff</span>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-[#92c9b7] text-xs font-medium uppercase tracking-wider">Remaining
+                                        </p>
+                                        <p class="text-xl font-bold text-orange-400">$85.00</p>
+                                    </div>
+                                </div>
+                                <h4 class="text-lg font-bold mb-1">Travel</h4>
+                                <p class="text-[#92c9b7] text-sm mb-4">$1,115.00 of $1,200.00 spent</p>
+                                <div class="w-full h-2.5 bg-[#23483c] rounded-full overflow-hidden">
+                                    <div class="h-full bg-orange-400 rounded-full" style="width: 92%"></div>
+                                </div>
+                            </div>
+                            <!-- Category Card: Groceries -->
+                            <div
+                                class="bg-card-bg p-5 rounded-xl border border-[#23483c] hover:border-primary/50 transition-all cursor-pointer group">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div
+                                        class="p-3 bg-[#23483c] rounded-xl text-primary group-hover:bg-primary group-hover:text-background-dark transition-colors">
+                                        <span class="material-symbols-outlined">shopping_basket</span>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-[#92c9b7] text-xs font-medium uppercase tracking-wider">Remaining
+                                        </p>
+                                        <p class="text-xl font-bold text-white">$310.00</p>
+                                    </div>
+                                </div>
+                                <h4 class="text-lg font-bold mb-1">Groceries</h4>
+                                <p class="text-[#92c9b7] text-sm mb-4">$190.00 of $500.00 spent</p>
+                                <div class="w-full h-2.5 bg-[#23483c] rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary rounded-full" style="width: 38%"></div>
+                                </div>
+                            </div>
+                            <!-- Category Card: Entertainment -->
+                            <div
+                                class="bg-card-bg p-5 rounded-xl border border-[#23483c] hover:border-primary/50 transition-all cursor-pointer group">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div
+                                        class="p-3 bg-[#23483c] rounded-xl text-primary group-hover:bg-primary group-hover:text-background-dark transition-colors">
+                                        <span class="material-symbols-outlined">movie</span>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-[#92c9b7] text-xs font-medium uppercase tracking-wider">Remaining
+                                        </p>
+                                        <p class="text-xl font-bold text-red-500">-$25.00</p>
+                                    </div>
+                                </div>
+                                <h4 class="text-lg font-bold mb-1">Entertainment</h4>
+                                <p class="text-[#92c9b7] text-sm mb-4">$325.00 of $300.00 spent</p>
+                                <div class="w-full h-2.5 bg-[#23483c] rounded-full overflow-hidden">
+                                    <div class="h-full bg-red-500 rounded-full" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Right Sidebar Widgets -->
+                    <aside class="w-full lg:w-80 space-y-8">
+                        <!-- Upcoming Bills -->
+                        <div class="bg-card-bg rounded-xl border border-[#23483c] overflow-hidden">
+                            <div class="p-5 border-b border-[#23483c] flex items-center justify-between">
+                                <h3 class="font-bold">Upcoming Bills</h3>
+                                <span class="material-symbols-outlined text-[#92c9b7]">calendar_month</span>
+                            </div>
+                            <div class="p-2">
+                                <div
+                                    class="flex items-center gap-4 p-3 hover:bg-[#23483c] rounded-lg transition-colors cursor-pointer">
+                                    <div
+                                        class="flex flex-col items-center justify-center min-w-[48px] h-12 bg-white text-background-dark rounded-lg">
+                                        <span class="text-[10px] font-bold uppercase">Oct</span>
+                                        <span class="text-lg font-black leading-none">12</span>
+                                    </div>
+                                    <div class="flex-1 overflow-hidden">
+                                        <p class="font-bold text-sm truncate">Adobe Creative Cloud</p>
+                                        <p class="text-[#92c9b7] text-xs">Subscription</p>
+                                    </div>
+                                    <p class="font-bold text-sm">$52.99</p>
+                                </div>
+                                <div
+                                    class="flex items-center gap-4 p-3 hover:bg-[#23483c] rounded-lg transition-colors cursor-pointer">
+                                    <div
+                                        class="flex flex-col items-center justify-center min-w-[48px] h-12 bg-white text-background-dark rounded-lg">
+                                        <span class="text-[10px] font-bold uppercase">Oct</span>
+                                        <span class="text-lg font-black leading-none">15</span>
+                                    </div>
+                                    <div class="flex-1 overflow-hidden">
+                                        <p class="font-bold text-sm truncate">Rent Payment</p>
+                                        <p class="text-[#92c9b7] text-xs">Housing</p>
+                                    </div>
+                                    <p class="font-bold text-sm">$2,100</p>
+                                </div>
+                                <div
+                                    class="flex items-center gap-4 p-3 hover:bg-[#23483c] rounded-lg transition-colors cursor-pointer">
+                                    <div
+                                        class="flex flex-col items-center justify-center min-w-[48px] h-12 bg-white text-background-dark rounded-lg">
+                                        <span class="text-[10px] font-bold uppercase">Oct</span>
+                                        <span class="text-lg font-black leading-none">18</span>
+                                    </div>
+                                    <div class="flex-1 overflow-hidden">
+                                        <p class="font-bold text-sm truncate">City Electricity</p>
+                                        <p class="text-[#92c9b7] text-xs">Utilities</p>
+                                    </div>
+                                    <p class="font-bold text-sm">$142.50</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Savings Goals -->
+                        <div class="bg-card-bg rounded-xl border border-[#23483c] overflow-hidden">
+                            <div class="p-5 border-b border-[#23483c] flex items-center justify-between">
+                                <h3 class="font-bold">Savings Goals</h3>
+                                <span class="material-symbols-outlined text-primary">emoji_events</span>
+                            </div>
+                            <div class="p-5 space-y-6">
+                                <div class="space-y-2">
+                                    <div class="flex justify-between items-end">
+                                        <p class="text-sm font-bold">New MacBook Pro</p>
+                                        <p class="text-xs text-[#92c9b7]">$1,850 / $2,500</p>
+                                    </div>
+                                    <div class="w-full h-2 bg-[#23483c] rounded-full overflow-hidden">
+                                        <div class="h-full bg-primary rounded-full" style="width: 74%"></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between items-end">
+                                        <p class="text-sm font-bold">Iceland Trip</p>
+                                        <p class="text-xs text-[#92c9b7]">$3,200 / $5,000</p>
+                                    </div>
+                                    <div class="w-full h-2 bg-[#23483c] rounded-full overflow-hidden">
+                                        <div class="h-full bg-primary rounded-full" style="width: 64%"></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between items-end">
+                                        <p class="text-sm font-bold">Emergency Fund</p>
+                                        <p class="text-xs text-[#92c9b7]">$9,800 / $10,000</p>
+                                    </div>
+                                    <div class="w-full h-2 bg-[#23483c] rounded-full overflow-hidden">
+                                        <div class="h-full bg-primary rounded-full" style="width: 98%"></div>
+                                    </div>
+                                </div>
+                                <button
+                                    class="w-full py-2 bg-[#23483c] hover:bg-[#2d5a4a] text-white rounded-xl text-xs font-bold transition-colors">
+                                    Manage All Goals
+                                </button>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

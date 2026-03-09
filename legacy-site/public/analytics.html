@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>SpendWise Analytics Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#10b77f",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#10221c",
+                        "slate-card": "#1a2e27",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem", // 12px
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .chart-glow {
+            filter: drop-shadow(0 0 8px rgba(16, 183, 127, 0.4));
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside
+            class="w-64 flex-shrink-0 flex flex-col bg-background-light dark:bg-[#11221c] border-r border-slate-200 dark:border-[#23483c] h-full">
+            <div class="p-6 flex flex-col h-full justify-between">
+                <div class="flex flex-col gap-8">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-primary rounded-lg p-1.5 flex items-center justify-center">
+                            <span
+                                class="material-symbols-outlined text-background-dark text-2xl font-bold">account_balance_wallet</span>
+                        </div>
+                        <a href="index.html" class="flex flex-col">
+                            <h1 class="text-lg font-bold leading-tight">SpendWise</h1>
+                            <p class="text-primary text-xs font-medium">Premium Plan</p>
+                        </a>
+                    </div>
+                    <nav class="flex flex-col gap-2">
+                        <a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-[#92c9b7] hover:bg-slate-100 dark:hover:bg-[#23483c] rounded-lg transition-colors"
+                            href="dashboard.html">
+                            <span class="material-symbols-outlined">dashboard</span>
+                            <span class="text-sm font-medium">Dashboard</span>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-[#92c9b7] hover:bg-slate-100 dark:hover:bg-[#23483c] rounded-lg transition-colors"
+                            href="transactions.html">
+                            <span class="material-symbols-outlined">receipt_long</span>
+                            <span class="text-sm font-medium">Transactions</span>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-[#92c9b7] hover:bg-slate-100 dark:hover:bg-[#23483c] rounded-lg transition-colors"
+                            href="#">
+                            <span class="material-symbols-outlined">account_balance</span>
+                            <span class="text-sm font-medium">Accounts</span>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 bg-primary/10 text-primary rounded-lg"
+                            href="analytics.html">
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">analytics</span>
+                            <span class="text-sm font-bold">Analytics</span>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-[#92c9b7] hover:bg-slate-100 dark:hover:bg-[#23483c] rounded-lg transition-colors"
+                            href="budgets.html">
+                            <span class="material-symbols-outlined">pie_chart</span>
+                            <span class="text-sm font-medium">Budgets</span>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-[#92c9b7] hover:bg-slate-100 dark:hover:bg-[#23483c] rounded-lg transition-colors mt-4"
+                            href="security.html">
+                            <span class="material-symbols-outlined">settings</span>
+                            <span class="text-sm font-medium">Settings</span>
+                        </a>
+                    </nav>
+                </div>
+                <div class="flex flex-col gap-4 border-t border-slate-200 dark:border-[#23483c] pt-4">
+                    <div
+                        class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-[#92c9b7] hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-500 rounded-lg cursor-pointer transition-colors">
+                        <span class="material-symbols-outlined">logout</span>
+                        <span class="text-sm font-medium">Log out</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col overflow-y-auto">
+            <!-- Top Navigation Bar -->
+            <header
+                class="flex items-center justify-between px-8 py-4 bg-background-light dark:bg-background-dark border-b border-slate-200 dark:border-[#23483c] sticky top-0 z-10">
+                <div class="flex items-center gap-6">
+                    <h2 class="text-xl font-bold tracking-tight">Analytics Overview</h2>
+                    <div class="relative w-64">
+                        <span
+                            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-[#92c9b7] text-xl">search</span>
+                        <input
+                            class="w-full bg-slate-100 dark:bg-[#23483c] border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-[#92c9b7]"
+                            placeholder="Search analytics..." type="text" />
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button
+                        class="flex items-center gap-2 px-3 py-2 bg-slate-100 dark:bg-[#23483c] hover:bg-slate-200 dark:hover:bg-[#326755] rounded-lg transition-colors">
+                        <span class="material-symbols-outlined text-xl">calendar_today</span>
+                        <span class="text-sm font-medium whitespace-nowrap">Last 6 Months</span>
+                    </button>
+                    <button
+                        class="flex items-center gap-2 px-4 py-2 bg-primary text-background-dark font-bold rounded-lg hover:brightness-110 transition-all shadow-lg shadow-primary/20">
+                        <span class="material-symbols-outlined text-xl">download</span>
+                        <span>Export Data</span>
+                    </button>
+                    <div class="h-8 w-px bg-slate-200 dark:border-[#23483c] mx-2"></div>
+                    <div class="w-10 h-10 rounded-full bg-slate-200 dark:bg-[#23483c] overflow-hidden border-2 border-primary/20 bg-cover bg-center"
+                        data-alt="User profile avatar circle"
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBnJNFldaB3bVLFuUuH8rbhYdtBN8YqzZM-cmzN9VtYk7Dq34HZZzzok7j50psPZc-RPx6spr6lHWNtPWjgHpelAU3-HYSLyefX3RAuMovwlUKrccpMb18ZWWjwPAglrb8-3T0koRkpau4GOWNiNGVPKt2GlsOTFANvlDCcNKcx_jjUIDbPiQ4ywCbY6_p1UAhMoH95gl1F6_SUSCyLFGNYEKbLYJhnvojuPEAQbwRX5P3BNbzpsfgBUUHGDn67LiGktnMdculhuG-r')">
+                    </div>
+                </div>
+            </header>
+            <!-- Dashboard Grid Area -->
+            <div class="p-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Top-Left: Spending by Category -->
+                    <div
+                        class="bg-white dark:bg-slate-card p-6 rounded-lg border border-slate-200 dark:border-[#326755] shadow-sm flex flex-col gap-4">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-base font-semibold">Spending by Category</h3>
+                            <span
+                                class="material-symbols-outlined text-slate-400 dark:text-[#92c9b7] cursor-pointer">more_horiz</span>
+                        </div>
+                        <div class="flex items-center justify-between py-4">
+                            <!-- Circular Progress Simulation (Pie Chart) -->
+                            <div class="relative w-48 h-48">
+                                <svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+                                    <circle cx="18" cy="18" fill="transparent" r="16" stroke="#23483c" stroke-width="3">
+                                    </circle>
+                                    <circle class="chart-glow" cx="18" cy="18" fill="transparent" r="16"
+                                        stroke="#10b77f" stroke-dasharray="45, 100" stroke-width="4"></circle>
+                                    <circle cx="18" cy="18" fill="transparent" r="16" stroke="#fa5838"
+                                        stroke-dasharray="20, 100" stroke-dashoffset="-45" stroke-width="4"></circle>
+                                    <circle cx="18" cy="18" fill="transparent" r="16" stroke="#3b82f6"
+                                        stroke-dasharray="15, 100" stroke-dashoffset="-65" stroke-width="4"></circle>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                    <span
+                                        class="text-xs text-slate-400 dark:text-[#92c9b7] uppercase font-bold tracking-wider">Total</span>
+                                    <span class="text-2xl font-bold">$4,850</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-3 w-40">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-3 h-3 rounded-full bg-primary"></div>
+                                        <span class="text-xs font-medium">Housing</span>
+                                    </div>
+                                    <span class="text-xs font-bold">45%</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-3 h-3 rounded-full bg-[#fa5838]"></div>
+                                        <span class="text-xs font-medium">Food</span>
+                                    </div>
+                                    <span class="text-xs font-bold">20%</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-3 h-3 rounded-full bg-blue-500"></div>
+                                        <span class="text-xs font-medium">Transport</span>
+                                    </div>
+                                    <span class="text-xs font-bold">15%</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-3 h-3 rounded-full bg-slate-400"></div>
+                                        <span class="text-xs font-medium">Other</span>
+                                    </div>
+                                    <span class="text-xs font-bold">20%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Top-Right: Income vs Expense Bar Chart -->
+                    <div
+                        class="bg-white dark:bg-slate-card p-6 rounded-lg border border-slate-200 dark:border-[#326755] shadow-sm flex flex-col gap-4">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-base font-semibold">Income vs Expense</h3>
+                            <div class="flex gap-4">
+                                <div class="flex items-center gap-1.5">
+                                    <div class="w-2 h-2 rounded-full bg-primary"></div>
+                                    <span
+                                        class="text-[10px] uppercase font-bold text-slate-400 dark:text-[#92c9b7]">Income</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <div class="w-2 h-2 rounded-full bg-slate-300 dark:bg-[#326755]"></div>
+                                    <span
+                                        class="text-[10px] uppercase font-bold text-slate-400 dark:text-[#92c9b7]">Expense</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex-1 flex items-end justify-around gap-4 pt-4 min-h-[160px]">
+                            <!-- Mock Bars -->
+                            <div class="flex gap-1 h-full items-end group">
+                                <div class="w-6 bg-slate-300 dark:bg-[#326755] rounded-t-sm transition-all h-[40%]">
+                                </div>
+                                <div
+                                    class="w-6 bg-primary rounded-t-sm transition-all h-[75%] shadow-[0_-4px_10px_rgba(16,183,127,0.2)]">
+                                </div>
+                                <div
+                                    class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-[#92c9b7]">
+                                    Mar</div>
+                            </div>
+                            <div class="flex gap-1 h-full items-end relative">
+                                <div class="w-6 bg-slate-300 dark:bg-[#326755] rounded-t-sm transition-all h-[45%]">
+                                </div>
+                                <div
+                                    class="w-6 bg-primary rounded-t-sm transition-all h-[80%] shadow-[0_-4px_10px_rgba(16,183,127,0.2)]">
+                                </div>
+                                <div
+                                    class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-[#92c9b7]">
+                                    Apr</div>
+                            </div>
+                            <div class="flex gap-1 h-full items-end relative">
+                                <div class="w-6 bg-slate-300 dark:bg-[#326755] rounded-t-sm transition-all h-[35%]">
+                                </div>
+                                <div
+                                    class="w-6 bg-primary rounded-t-sm transition-all h-[85%] shadow-[0_-4px_10px_rgba(16,183,127,0.2)]">
+                                </div>
+                                <div
+                                    class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-[#92c9b7]">
+                                    May</div>
+                            </div>
+                            <div class="flex gap-1 h-full items-end relative">
+                                <div class="w-6 bg-slate-300 dark:bg-[#326755] rounded-t-sm transition-all h-[50%]">
+                                </div>
+                                <div
+                                    class="w-6 bg-primary rounded-t-sm transition-all h-[95%] shadow-[0_-4px_10px_rgba(16,183,127,0.2)]">
+                                </div>
+                                <div
+                                    class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-[#92c9b7]">
+                                    Jun</div>
+                            </div>
+                            <div class="flex gap-1 h-full items-end relative">
+                                <div class="w-6 bg-slate-300 dark:bg-[#326755] rounded-t-sm transition-all h-[30%]">
+                                </div>
+                                <div
+                                    class="w-6 bg-primary rounded-t-sm transition-all h-[90%] shadow-[0_-4px_10px_rgba(16,183,127,0.2)]">
+                                </div>
+                                <div
+                                    class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] font-bold text-[#92c9b7]">
+                                    Jul</div>
+                            </div>
+                        </div>
+                        <div
+                            class="pt-6 border-t border-slate-100 dark:border-[#23483c] flex justify-between items-center">
+                            <div>
+                                <p
+                                    class="text-[10px] uppercase font-bold text-slate-400 dark:text-[#92c9b7] tracking-wider leading-none">
+                                    Net Savings</p>
+                                <p class="text-xl font-bold text-primary">+$4,250.00</p>
+                            </div>
+                            <span
+                                class="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full font-bold">+12.5%</span>
+                        </div>
+                    </div>
+                    <!-- Bottom-Left: Net Worth Growth Line Chart -->
+                    <div
+                        class="bg-white dark:bg-slate-card p-6 rounded-lg border border-slate-200 dark:border-[#326755] shadow-sm flex flex-col gap-2">
+                        <div class="flex justify-between items-center mb-2">
+                            <div>
+                                <h3 class="text-base font-semibold">Net Worth Growth</h3>
+                                <p class="text-2xl font-bold tracking-tight">$124,500.00</p>
+                            </div>
+                            <div class="text-right">
+                                <p
+                                    class="text-[10px] uppercase font-bold text-slate-400 dark:text-[#92c9b7] tracking-wider">
+                                    6 Month Delta</p>
+                                <p class="text-sm font-bold text-primary">+ $12,400.00</p>
+                            </div>
+                        </div>
+                        <div class="relative h-48 w-full mt-4">
+                            <!-- Area Chart Path with Glow -->
+                            <svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 400 150">
+                                <defs>
+                                    <lineargradient id="areaGradient" x1="0" x2="0" y1="0" y2="1">
+                                        <stop offset="0%" stop-color="#10b77f" stop-opacity="0.3"></stop>
+                                        <stop offset="100%" stop-color="#10b77f" stop-opacity="0"></stop>
+                                    </lineargradient>
+                                </defs>
+                                <path
+                                    d="M0,130 C50,120 100,140 150,100 C200,60 250,90 300,40 C350,-10 400,10 400,10 L400,150 L0,150 Z"
+                                    fill="url(#areaGradient)"></path>
+                                <path class="chart-glow"
+                                    d="M0,130 C50,120 100,140 150,100 C200,60 250,90 300,40 C350,-10 400,10" fill="none"
+                                    stroke="#10b77f" stroke-width="3"></path>
+                                <!-- Dot points -->
+                                <circle class="chart-glow" cx="300" cy="40" fill="#10b77f" r="4"></circle>
+                            </svg>
+                            <div class="flex justify-between px-1 mt-2 text-[10px] font-bold text-[#92c9b7]">
+                                <span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Bottom-Right: Top Expenses List -->
+                    <div
+                        class="bg-white dark:bg-slate-card p-6 rounded-lg border border-slate-200 dark:border-[#326755] shadow-sm flex flex-col gap-4">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-base font-semibold">Top Expenses</h3>
+                            <button class="text-xs font-bold text-primary hover:underline">View All</button>
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <!-- Expense Item 1 -->
+                            <div
+                                class="flex items-center justify-between p-3 hover:bg-slate-50 dark:hover:bg-white/5 rounded-lg transition-colors cursor-pointer group">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 rounded-lg bg-red-100 dark:bg-red-900/20 text-red-500 flex items-center justify-center">
+                                        <span class="material-symbols-outlined">home</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold">Monthly Rent</p>
+                                        <p class="text-xs text-slate-400 dark:text-[#92c9b7]">Fixed • July 1, 2024</p>
+                                    </div>
+                                </div>
+                                <span class="text-sm font-bold text-red-500">-$2,100.00</span>
+                            </div>
+                            <!-- Expense Item 2 -->
+                            <div
+                                class="flex items-center justify-between p-3 hover:bg-slate-50 dark:hover:bg-white/5 rounded-lg transition-colors cursor-pointer group">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 rounded-lg bg-orange-100 dark:bg-orange-900/20 text-orange-500 flex items-center justify-center">
+                                        <span class="material-symbols-outlined">restaurant</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold">The Golden Grill</p>
+                                        <p class="text-xs text-slate-400 dark:text-[#92c9b7]">Dining • July 4, 2024</p>
+                                    </div>
+                                </div>
+                                <span class="text-sm font-bold">-$420.50</span>
+                            </div>
+                            <!-- Expense Item 3 -->
+                            <div
+                                class="flex items-center justify-between p-3 hover:bg-slate-50 dark:hover:bg-white/5 rounded-lg transition-colors cursor-pointer group">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/20 text-blue-500 flex items-center justify-center">
+                                        <span class="material-symbols-outlined">shopping_cart</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold">Whole Foods</p>
+                                        <p class="text-xs text-slate-400 dark:text-[#92c9b7]">Groceries • July 6, 2024
+                                        </p>
+                                    </div>
+                                </div>
+                                <span class="text-sm font-bold">-$312.40</span>
+                            </div>
+                            <!-- Expense Item 4 -->
+                            <div
+                                class="flex items-center justify-between p-3 hover:bg-slate-50 dark:hover:bg-white/5 rounded-lg transition-colors cursor-pointer group">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/20 text-purple-500 flex items-center justify-center">
+                                        <span class="material-symbols-outlined">electric_bolt</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold">City Utilities</p>
+                                        <p class="text-xs text-slate-400 dark:text-[#92c9b7]">Bills • July 8, 2024</p>
+                                    </div>
+                                </div>
+                                <span class="text-sm font-bold">-$185.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
